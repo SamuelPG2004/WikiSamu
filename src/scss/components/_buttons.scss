@@ -1,0 +1,47 @@
+// ============================================
+// Buttons - WikiPeña
+// ============================================
+
+@use '../abstracts' as *;
+@use 'sass:color';
+
+.btn {
+  @include button-base($color-primary, $white);
+  
+  &--primary {
+    @include button-base($color-primary, $white);
+    box-shadow: 0 2px 8px rgba($color-primary, 0.3);
+    
+    &:hover:not(:disabled) {
+      background-color: color.adjust($color-primary, $lightness: -6%);
+      box-shadow: 0 4px 12px rgba($color-primary, 0.4);
+    }
+  }
+  
+  &--secondary {
+    @include button-base($color-secondary, $bg-hero-dark);
+    
+    &:hover:not(:disabled) {
+      background-color: color.adjust($color-secondary, $lightness: -5%);
+    }
+  }
+  
+  &--ghost {
+    @include button-base(transparent, $text-primary);
+    border: 1px solid $border-color;
+    
+    &:hover:not(:disabled) {
+      background-color: rgba($color-secondary, 0.12);
+      border-color: $color-secondary;
+    }
+  }
+  
+  &--accent {
+    @include button-base($color-accent, $white);
+    
+    &:hover:not(:disabled) {
+      background-color: color.adjust($color-accent, $lightness: -6%);
+    }
+  }
+}
+

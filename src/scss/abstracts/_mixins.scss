@@ -1,0 +1,90 @@
+// ============================================
+// Mixins - WikiPeña Design System
+// ============================================
+
+@use 'variables' as *;
+
+// Focus Ring (accesible y visible)
+@mixin focus-ring($color: $color-accent) {
+  outline: 2px solid $color;
+  outline-offset: 2px;
+  
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+  
+  &:focus-visible {
+    outline: 2px solid $color;
+    outline-offset: 2px;
+  }
+}
+
+// Container con max-width y padding horizontal
+@mixin container($max-width: 1200px, $padding: $space-4) {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding-left: $padding;
+  padding-right: $padding;
+  
+  @media (min-width: $breakpoint-md) {
+    padding-left: $space-6;
+    padding-right: $space-6;
+  }
+}
+
+// Button Base con hover/active y transición
+@mixin button-base($bg, $color: $white) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: $radius-md;
+  font-family: $font-sans;
+  font-weight: 600;
+  font-size: 1rem;
+  color: $color;
+  background-color: $bg;
+  cursor: pointer;
+  transition: background-color $transition-base, transform $transition-fast, box-shadow $transition-base;
+  text-decoration: none;
+  
+  &:hover:not(:disabled) {
+    transform: scale(1.01);
+  }
+  
+  &:active:not(:disabled) {
+    transform: scale(0.99);
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  @include focus-ring();
+}
+
+// Marble Card: fondo claro, borde sutil, shadow suave
+@mixin marble-card {
+  background-color: $bg-surface;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  box-shadow: 0 2px 8px $shadow-soft;
+  padding: $space-5;
+  transition: box-shadow $transition-base, background-color $transition-base;
+  
+  &:hover {
+    box-shadow: 0 4px 12px $shadow-medium;
+    background-color: lighten($bg-surface, 1%);
+  }
+}
+
+// Clamp Title: tipografía fluida para hero
+@mixin clamp-title($min: 28px, $pref: 40px, $max: 56px) {
+  font-size: clamp(#{$min}, #{$pref}, #{$max});
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+

@@ -1,0 +1,113 @@
+// ============================================
+// Date Events Page - WikiPeña
+// ============================================
+
+@use '../abstracts' as *;
+@use 'sass:color';
+
+.date-events {
+  @include container();
+  padding-top: $space-7;
+  padding-bottom: $space-7;
+  
+  &__header {
+    text-align: center;
+    margin-bottom: $space-7;
+    padding: $space-7 $space-4;
+    background: linear-gradient(135deg, $bg-hero-dark 0%, color.adjust($bg-hero-dark, $lightness: -2%) 100%);
+    border-radius: $radius-lg;
+    color: $white;
+    
+    h2 {
+      font-family: $font-serif;
+      @include clamp-title(28px, 40px, 48px);
+      color: $white;
+      margin-bottom: $space-4;
+    }
+    
+    p {
+      font-family: $font-sans;
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      color: rgba($white, 0.85);
+      margin-bottom: 0;
+    }
+  }
+  
+  &__form {
+    display: grid;
+    gap: $space-4;
+    margin-bottom: $space-7;
+    padding: $space-6;
+    background-color: $bg-surface;
+    border-radius: $radius-lg;
+    border: 1px solid $border-color;
+    
+    @media (min-width: $breakpoint-sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    @media (min-width: $breakpoint-md) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  
+  &__field {
+    display: flex;
+    flex-direction: column;
+    
+    label {
+      display: block;
+      font-family: $font-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: $text-primary;
+      margin-bottom: $space-2;
+    }
+    
+    select,
+    input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      font-family: $font-sans;
+      font-size: 1rem;
+      color: $text-primary;
+      background-color: $white;
+      border: 1px solid $border-color;
+      border-radius: $radius-sm;
+      transition: border-color $transition-base, box-shadow $transition-base;
+      
+      &:focus {
+        @include focus-ring($color-accent);
+        border-color: $color-accent;
+      }
+    }
+  }
+  
+  &__form button[type="submit"] {
+    align-self: end;
+    
+    @media (min-width: $breakpoint-sm) {
+      grid-column: span 2;
+    }
+    
+    @media (min-width: $breakpoint-md) {
+      grid-column: span 1;
+    }
+  }
+  
+  &__results {
+    display: grid;
+    gap: $space-5;
+    grid-template-columns: 1fr;
+    
+    @media (min-width: $breakpoint-md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    @media (min-width: $breakpoint-lg) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+

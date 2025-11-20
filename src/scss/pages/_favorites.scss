@@ -1,0 +1,49 @@
+// ============================================
+// Favorites Page - WikiPeña
+// ============================================
+
+@use '../abstracts' as *;
+
+.favorites {
+  @include container();
+  padding-top: $space-7;
+  padding-bottom: $space-7;
+  
+  h2 {
+    font-family: $font-serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: $text-primary;
+    margin-bottom: $space-6;
+    text-align: center;
+  }
+  
+  &__empty {
+    text-align: center;
+    padding: $space-7;
+    background-color: $bg-surface;
+    border-radius: $radius-lg;
+    border: 1px solid $border-color;
+    
+    p {
+      font-family: $font-sans;
+      font-size: 1.1rem;
+      color: $text-muted;
+      margin-bottom: 0;
+    }
+  }
+  
+  &__list {
+    display: grid;
+    gap: $space-5;
+    grid-template-columns: 1fr;
+    
+    @media (min-width: $breakpoint-md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    @media (min-width: $breakpoint-lg) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+

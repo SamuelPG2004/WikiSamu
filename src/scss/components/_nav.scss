@@ -1,0 +1,78 @@
+// ============================================
+// Navigation - WikiPeña
+// ============================================
+
+@use '../abstracts' as *;
+
+.nav {
+  position: relative;
+  z-index: $z-nav;
+  background-color: rgba($bg-hero-dark, 0.95);
+  backdrop-filter: blur(10px);
+  padding: $space-4 0;
+  border-bottom: 1px solid rgba($white, 0.1);
+  
+  &__inner {
+    @include container();
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: $space-4;
+  }
+  
+  &__list {
+    display: flex;
+    gap: $space-2;
+    flex-wrap: wrap;
+  }
+  
+  &__item {
+    display: flex;
+  }
+  
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    padding: $space-2 $space-4;
+    font-family: $font-sans;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: rgba($white, 0.9);
+    border-radius: $radius-sm;
+    transition: background-color $transition-base, color $transition-base;
+    
+    &:hover {
+      background-color: rgba($white, 0.1);
+      color: $white;
+    }
+    
+    @include focus-ring($color-secondary);
+    
+    &--active {
+      background-color: rgba($color-secondary, 0.2);
+      color: $color-secondary;
+    }
+  }
+}
+
+// Nav sobre superficie clara (cuando no está en hero)
+.nav--light {
+  background-color: rgba($white, 0.95);
+  border-bottom-color: $border-color;
+  
+  .nav__link {
+    color: $text-primary;
+    
+    &:hover {
+      background-color: rgba($color-primary, 0.1);
+      color: $color-primary;
+    }
+    
+    &--active {
+      background-color: rgba($color-primary, 0.15);
+      color: $color-primary;
+    }
+  }
+}
+
